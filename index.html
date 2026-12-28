@@ -24,7 +24,76 @@
   <div class="empty-state" id="empty" hidden><strong>Próximamente...</strong>Estamos preparando nuestra colección floral.</div>
   <div class="error-state" id="error" hidden></div>
 </main>
-<footer class="site-footer">DS Flower Shop · La belleza de regalar flores</footer>
+<section class="business-info" id="businessInfo">
+  <div class="business-heading">
+    <span>DS Flower Shop</span>
+    <h2>Información para nuestros clientes</h2>
+    <p>Conoce nuestras condiciones y formas de pago.</p>
+  </div>
+
+  <div class="business-columns">
+
+    <article class="business-card">
+      <h3>Anticipos</h3>
+      <div class="deposit-item">
+        <span>Ramos de rosas naturales</span>
+        <strong id="naturalDepositPublic">50%</strong>
+        <small>de anticipo</small>
+      </div>
+
+      <div class="deposit-item">
+        <span>Rosas eternas o artificiales diamantadas</span>
+        <strong id="eternalDepositPublic">20%</strong>
+        <small>de anticipo</small>
+      </div>
+    </article>
+
+    <article class="business-card">
+      <h3>Formas de pago</h3>
+      <div class="payment-item">
+        <strong>Zelle</strong>
+        <p id="zelleNamePublic">Diana Santiago</p>
+        <p id="zellePhonePublic">507 848 5978</p>
+      </div>
+
+      <div class="payment-item">
+        <strong>Directamente en el local</strong>
+        <p id="addressPublic">
+          701 Marshall St, Albert Lea, MN
+        </p>
+      </div>
+    </article>
+
+    <article class="business-card instructions-card">
+      <h3>Para preparar su pedido</h3>
+      <p>
+        Para asegurarnos de preparar un arreglo de su agrado,
+        necesitamos confirmar las siguientes características:
+      </p>
+      <p id="instructionsPublic"></p>
+    </article>
+
+  </div>
+
+  <div class="social-section">
+    <h3>Síguenos en nuestras redes sociales</h3>
+    <div class="social-links">
+      <a id="tiktokPublic" target="_blank" rel="noopener noreferrer" hidden>
+        TikTok
+      </a>
+      <a id="facebookPublic" target="_blank" rel="noopener noreferrer" hidden>
+        Facebook
+      </a>
+      <a id="instagramPublic" target="_blank" rel="noopener noreferrer" hidden>
+        Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  DS Flower Shop · La belleza de regalar flores
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="supabase-client.js"></script>
@@ -93,6 +162,64 @@ async function loadCatalog(){
   flores = data || [];
   renderFilters(); renderFlowers();
 }
+  function setSocialLink(id, url) {
+  const link = document.getElementById(id);
+
+  try {
+    const parsed = new URL(url);
+
+    if (parsed.protocol !== 'https:' ||
+        !['www.tiktok.com', 'tiktok.com',
+          'www.facebook.com', 'facebook.com',
+          'www.instagram.com', 'instagram.com'].includes(parsed.hostname)) {
+      link.hidden = true;
+      return;
+    }
+
+    link.href = parsed.href;
+    link.hidden = false;
+  } catch {
+    link.hidden = true;
+  }
+}
+
+async function loadBusinessInfo() {
+  const { data, error } = await window.supabaseClient
+    .from('shop_settings')
+    .select('*')
+    .eq('id', 1)
+    .maybeSingle();
+
+  if (error || !data) {
+    console.error('No se pudo cargar la información del negocio:', error);
+    return;
+  }
+
+  document.getElementById('naturalDepositPublic').textContent =
+    data.natural_rose_deposit + '%';
+
+  document.getElementById('eternalDepositPublic').textContent =
+    data.eternal_rose_deposit + '%';
+
+  document.getElementById('zelleNamePublic').textContent =
+    data.zelle_name;
+
+  document.getElementById('zellePhonePublic').textContent =
+    data.zelle_phone;
+
+  document.getElementById('addressPublic').textContent =
+    data.local_address;
+
+  document.getElementById('instructionsPublic').textContent =
+    data.order_instructions;
+
+  setSocialLink('tiktokPublic', data.tiktok_url);
+  setSocialLink('facebookPublic', data.facebook_url);
+  setSocialLink('instagramPublic', data.instagram_url);
+}
+
+loadBusinessInfo();
+loadCatalog();
 loadCatalog();
 </script>
 </body>
