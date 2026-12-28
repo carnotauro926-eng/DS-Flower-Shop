@@ -45,6 +45,81 @@
       </form>
       <p class="notice" id="message" role="status"></p>
     </section>
+    <section class="panel settings-panel">
+  <h2>Información del negocio</h2>
+  <p class="muted">
+    Modifica los anticipos, formas de pago, dirección e indicaciones
+    que aparecerán en el catálogo público.
+  </p>
+
+  <form id="settingsForm">
+    <div class="form-grid">
+
+      <div>
+        <label for="naturalDeposit">
+          Anticipo para rosas naturales (%)
+        </label>
+        <input id="naturalDeposit" type="number"
+          min="0" max="100" required>
+      </div>
+
+      <div>
+        <label for="eternalDeposit">
+          Anticipo para rosas eternas o diamantadas (%)
+        </label>
+        <input id="eternalDeposit" type="number"
+          min="0" max="100" required>
+      </div>
+
+      <div>
+        <label for="zelleName">Nombre de Zelle</label>
+        <input id="zelleName" maxlength="100" required>
+      </div>
+
+      <div>
+        <label for="zellePhone">Teléfono de Zelle</label>
+        <input id="zellePhone" maxlength="40" required>
+      </div>
+
+      <div class="full-width">
+        <label for="localAddress">Dirección del local</label>
+        <input id="localAddress" maxlength="250" required>
+      </div>
+
+      <div class="full-width">
+        <label for="orderInstructions">
+          Indicaciones para preparar los pedidos
+        </label>
+        <textarea id="orderInstructions" maxlength="1500"
+          rows="6" required></textarea>
+      </div>
+
+      <div class="full-width">
+        <label for="tiktokUrl">Enlace de TikTok</label>
+        <input id="tiktokUrl" type="url" maxlength="500">
+      </div>
+
+      <div class="full-width">
+        <label for="facebookUrl">Enlace de Facebook</label>
+        <input id="facebookUrl" type="url" maxlength="500">
+      </div>
+
+      <div class="full-width">
+        <label for="instagramUrl">Enlace de Instagram</label>
+        <input id="instagramUrl" type="url" maxlength="500">
+      </div>
+
+    </div>
+
+    <div class="button-row">
+      <button class="button primary-button" type="submit">
+        Guardar información del negocio
+      </button>
+    </div>
+
+    <p class="notice" id="settingsMessage" role="status"></p>
+  </form>
+</section>
     <section class="admin-list-section">
       <div class="admin-heading"><h2>Flores registradas</h2><span class="muted" id="count"></span></div>
       <div class="admin-grid" id="flowerList"></div>
@@ -64,8 +139,12 @@ function showLogin(message=''){
   $('loginMessage').textContent = message;
 }
 function showAdmin(){
-  $('loginBox').hidden = true; $('adminApp').hidden = false; $('logout').hidden = false;
+  $('loginBox').hidden = true;
+  $('adminApp').hidden = false;
+  $('logout').hidden = false;
+
   loadFlowers();
+  loadShopSettings();
 }
 async function isCatalogAdmin(){
   const { data: { session } } = await window.supabaseClient.auth.getSession();
@@ -196,6 +275,81 @@ async function loadFlowers(){
     actions.append(edit,toggle,del); body.append(h,p,d,status,actions); card.appendChild(body); $('flowerList').appendChild(card);
   });
 }
+  async function loadShopSettings() {
+  const message = $('settingsMessage');
+  message.textContent = 'Cargando información...';
+
+  const { data, error } = await window.supabaseClient
+    .from('shop_settings')
+    .select('*')
+    .eq('id', 1)
+    .maybeSingle();
+
+  if (error) {
+    message.textContent = 'Error al cargar: ' + error.message;
+    return;
+  }
+
+  if (!data) {
+    message.textContent = 'No se encontró la configuración del negocio.';
+    return;
+  }
+
+  $('naturalDeposit').value = data.natural_rose_deposit;
+  $('eternalDeposit').value = data.eternal_rose_deposit;
+  $('zelleName').value = data.zelle_name;
+  $('zellePhone').value = data.zelle_phone;
+  $('localAddress').value = data.local_address;
+  $('orderInstructions').value = data.order_instructions;
+  $('tiktokUrl').value = data.tiktok_url;
+  $('facebookUrl').value = data.facebook_url;
+  $('instagramUrl').value = data.instagram_url;
+
+  message.textContent = 'Información cargada correctamente.';
+}
+
+$('settingsForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const message = $('settingsMessage');
+  message.textContent = 'Guardando cambios...';
+
+  const natural = Number($('naturalDeposit').value);
+  const eternal = Number($('eternalDeposit').value);
+
+  if (
+    !Number.isInteger(natural) || natural < 0 || natural > 100 ||
+    !Number.isInteger(eternal) || eternal < 0 || eternal > 100
+  ) {
+    message.textContent = 'Los anticipos deben ser números enteros entre 0 y 100.';
+    return;
+  }
+
+  const settings = {
+    id: 1,
+    natural_rose_deposit: natural,
+    eternal_rose_deposit: eternal,
+    zelle_name: $('zelleName').value.trim(),
+    zelle_phone: $('zellePhone').value.trim(),
+    local_address: $('localAddress').value.trim(),
+    order_instructions: $('orderInstructions').value.trim(),
+    tiktok_url: $('tiktokUrl').value.trim(),
+    facebook_url: $('facebookUrl').value.trim(),
+    instagram_url: $('instagramUrl').value.trim(),
+    updated_at: new Date().toISOString()
+  };
+
+  const { error } = await window.supabaseClient
+    .from('shop_settings')
+    .upsert(settings, { onConflict: 'id' });
+
+  if (error) {
+    message.textContent = 'No se pudieron guardar los cambios: ' + error.message;
+    return;
+  }
+
+  message.textContent = '¡Información del negocio actualizada correctamente!';
+});
 checkSession();
 </script>
 </body>
