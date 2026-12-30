@@ -84,6 +84,15 @@
       <a id="instagramPublic" target="_blank" rel="noopener noreferrer" hidden>
         Instagram
       </a>
+      <a
+    id="whatsappPublic"
+    class="whatsapp-button"
+    target="_blank"
+    rel="noopener noreferrer"
+    hidden
+>
+    Escríbenos por WhatsApp
+</a>
     </div>
   </div>
 </section>
@@ -213,6 +222,16 @@ async function loadBusinessInfo() {
   setSocialLink('tiktokPublic', data.tiktok_url);
   setSocialLink('facebookPublic', data.facebook_url);
   setSocialLink('instagramPublic', data.instagram_url);
+  const whatsappLink = document.getElementById('whatsappPublic');
+const whatsappNumber = (data.whatsapp_phone || '').replace(/\D/g, '');
+
+if (whatsappNumber) {
+    whatsappLink.href = 'https://wa.me/' + whatsappNumber;
+    whatsappLink.hidden = false;
+} else {
+    whatsappLink.hidden = true;
+    whatsappLink.removeAttribute('href');
+}
 }
 
 loadBusinessInfo();
