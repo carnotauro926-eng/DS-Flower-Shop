@@ -597,4 +597,14 @@ textarea {
     align-items: stretch;
   }
 }
-```
+.whatsapp-button {
+    background: #25D366 !important;
+    color: white !important;
+    border: 1px solid #25D366;
+}
+
+.whatsapp-button:hover {
+    background: #128C4E !important;
+    border-color: #128C4E;
+    transform: translateY(-2px);
+}
