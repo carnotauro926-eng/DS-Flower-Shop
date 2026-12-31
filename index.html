@@ -1,223 +1,324 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DS Flower Shop</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Parisienne&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DS Flower Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Parisienne&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="brand">
-    <img src="static/logo.jpeg" alt="Logo DS Flower Shop" onerror="this.style.display='none'">
-    <div><div class="brand-name">DS Flower Shop</div><small>FLORES CON ENCANTO</small></div>
-  </div>
-</header>
-<section class="hero">
-  <h1>Un detalle que florece</h1>
-  <p>Descubre nuestra colección de flores y arreglos.</p>
-</section>
-<main class="main-content">
-  <nav class="filters" id="filters" aria-label="Filtrar por categoría"></nav>
-  <section class="catalog-grid" id="catalogo" aria-live="polite"></section>
-  <div class="empty-state" id="empty" hidden><strong>Próximamente...</strong>Estamos preparando nuestra colección floral.</div>
-  <div class="error-state" id="error" hidden></div>
-</main>
-<section class="business-info" id="businessInfo">
-  <div class="business-heading">
-    <span>DS Flower Shop</span>
-    <h2>Información para nuestros clientes</h2>
-    <p>Conoce nuestras condiciones y formas de pago.</p>
-  </div>
-
-  <div class="business-columns">
-
-    <article class="business-card">
-      <h3>Anticipos</h3>
-      <div class="deposit-item">
-        <span>Ramos de rosas naturales</span>
-        <strong id="naturalDepositPublic">50%</strong>
-        <small>de anticipo</small>
+  <header class="site-header">
+    <div class="brand">
+      <img src="static/logo.jpeg" alt="Logo DS Flower Shop" onerror="this.style.display='none'">
+      <div>
+        <div class="brand-name">DS Flower Shop</div>
+        <small>FLORES CON ENCANTO</small>
       </div>
-
-      <div class="deposit-item">
-        <span>Rosas eternas o artificiales diamantadas</span>
-        <strong id="eternalDepositPublic">20%</strong>
-        <small>de anticipo</small>
-      </div>
-    </article>
-
-    <article class="business-card">
-      <h3>Formas de pago</h3>
-      <div class="payment-item">
-        <strong>Zelle</strong>
-        <p id="zelleNamePublic">Diana Santiago</p>
-        <p id="zellePhonePublic">507 848 5978</p>
-      </div>
-
-      <div class="payment-item">
-        <strong>Directamente en el local</strong>
-        <p id="addressPublic">
-          701 Marshall St, Albert Lea, MN
-        </p>
-      </div>
-    </article>
-
-    <article class="business-card instructions-card">
-      <h3>Para preparar su pedido</h3>
-      
-      <p id="instructionsPublic"></p>
-    </article>
-
-  </div>
-
-  <div class="social-section">
-    <h3>Síguenos en nuestras redes sociales</h3>
-    <div class="social-links">
-      <a id="tiktokPublic" target="_blank" rel="noopener noreferrer" hidden>
-        TikTok
-      </a>
-      <a id="facebookPublic" target="_blank" rel="noopener noreferrer" hidden>
-        Facebook
-      </a>
-      <a id="instagramPublic" target="_blank" rel="noopener noreferrer" hidden>
-        Instagram
-      </a>
     </div>
-  </div>
-</section>
+  </header>
 
-<footer class="site-footer">
-  DS Flower Shop · La belleza de regalar flores
-</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="supabase-client.js"></script>
-<script>
-const catalogo = document.getElementById('catalogo');
-const filters = document.getElementById('filters');
-const empty = document.getElementById('empty');
-const errorBox = document.getElementById('error');
-let flores = [];
-let categoriaActiva = 'Todas';
+  <section class="hero">
+    <h1>Un detalle que florece</h1>
+    <p>Descubre nuestra colección de flores y arreglos.</p>
+  </section>
 
-function renderFilters(){
-  const cats = ['Todas', ...new Set(flores.map(f => f.category).filter(Boolean))];
-  filters.innerHTML = '';
-  cats.forEach(cat => {
-    const b = document.createElement('button');
-    b.className = 'filter-button' + (cat === categoriaActiva ? ' active' : '');
-    b.textContent = cat;
-    b.addEventListener('click', () => { categoriaActiva = cat; renderFilters(); renderFlowers(); });
-    filters.appendChild(b);
-  });
-}
-function renderFlowers(){
-  const visibles = categoriaActiva === 'Todas' ? flores : flores.filter(f => f.category === categoriaActiva);
-  catalogo.innerHTML = '';
-  empty.hidden = visibles.length !== 0;
-  catalogo.hidden = visibles.length === 0;
-  visibles.forEach(f => {
-    const card = document.createElement('article'); card.className = 'flower-card';
-    const photo = document.createElement('div'); photo.className = 'flower-photo';
-    if (f.image_path) {
-      const { data } = window.supabaseClient.storage.from('flower-images').getPublicUrl(f.image_path);
-      const img = document.createElement('img'); img.src = data.publicUrl; img.alt = f.name; img.loading = 'lazy';
-      img.onerror = () => { photo.innerHTML = '<span class="no-photo">Imagen no disponible</span>'; };
-      photo.appendChild(img);
-    } else {
-      const span = document.createElement('span'); span.className = 'no-photo'; span.textContent = 'Sin fotografía';
-      photo.appendChild(span);
+  <main class="main-content">
+    <nav class="filters" id="filters" aria-label="Filtrar por categoría"></nav>
+    <section class="catalog-grid" id="catalogo" aria-live="polite"></section>
+    <div class="empty-state" id="empty" hidden>
+      <strong>Próximamente...</strong>
+      Estamos preparando nuestra colección floral.
+    </div>
+    <div class="error-state" id="error" hidden></div>
+  </main>
+
+  <section class="business-info" id="businessInfo">
+    <div class="business-heading">
+      <span>DS Flower Shop</span>
+      <h2>Información para nuestros clientes</h2>
+      <p>Conoce nuestras condiciones y formas de pago.</p>
+    </div>
+
+    <div class="business-columns">
+      <article class="business-card">
+        <h3>Anticipos</h3>
+        <div class="deposit-item">
+          <span>Ramos de rosas naturales</span>
+          <strong id="naturalDepositPublic">50%</strong>
+          <small>de anticipo</small>
+        </div>
+        <div class="deposit-item">
+          <span>Rosas eternas o artificiales diamantadas</span>
+          <strong id="eternalDepositPublic">20%</strong>
+          <small>de anticipo</small>
+        </div>
+      </article>
+
+      <article class="business-card">
+        <h3>Formas de pago</h3>
+        <div class="payment-item">
+          <strong>Zelle</strong>
+          <p id="zelleNamePublic">Diana Santiago</p>
+          <p id="zellePhonePublic">507 848 5978</p>
+        </div>
+        <div class="payment-item">
+          <strong>Directamente en el local</strong>
+          <p id="addressPublic">701 Marshall St, Albert Lea, MN</p>
+        </div>
+      </article>
+
+      <article class="business-card instructions-card">
+        <h3>Para preparar su pedido</h3>
+        <p id="instructionsPublic"></p>
+      </article>
+    </div>
+
+    <div class="social-section">
+      <h3>Síguenos en nuestras redes sociales</h3>
+      <div class="social-links">
+        <a id="tiktokPublic" target="_blank" rel="noopener noreferrer" hidden>TikTok</a>
+        <a id="facebookPublic" target="_blank" rel="noopener noreferrer" hidden>Facebook</a>
+        <a id="instagramPublic" target="_blank" rel="noopener noreferrer" hidden>Instagram</a>
+        <a id="whatsappPublic" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    DS Flower Shop · La belleza de regalar flores
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+
+  <script>
+    const catalogo = document.getElementById('catalogo');
+    const filters = document.getElementById('filters');
+    const empty = document.getElementById('empty');
+    const errorBox = document.getElementById('error');
+
+    let flores = [];
+    let categoriaActiva = 'Todas';
+
+    function renderFilters() {
+      const cats = [
+        'Todas',
+        ...new Set(flores.map(f => f.category).filter(Boolean))
+      ];
+
+      filters.innerHTML = '';
+
+      cats.forEach(cat => {
+        const button = document.createElement('button');
+        button.className = 'filter-button' +
+          (cat === categoriaActiva ? ' active' : '');
+        button.textContent = cat;
+
+        button.addEventListener('click', () => {
+          categoriaActiva = cat;
+          renderFilters();
+          renderFlowers();
+        });
+
+        filters.appendChild(button);
+      });
     }
-    const info = document.createElement('div'); info.className = 'flower-info';
-    const category = document.createElement('div'); category.className = 'flower-category'; category.textContent = f.category;
-    const title = document.createElement('h2'); title.textContent = f.name;
-    const desc = document.createElement('p'); desc.textContent = f.description || '';
-    info.append(category, title, desc);
-    if (f.price) { const price = document.createElement('span'); price.className = 'flower-price'; price.textContent = f.price; info.appendChild(price); }
-    card.append(photo, info); catalogo.appendChild(card);
-  });
-}
-async function loadCatalog(){
-  if (!window.supabaseClient) {
-    catalogo.hidden = true; errorBox.hidden = false;
-    errorBox.textContent = 'Falta configurar Supabase. Abre config.js y agrega la URL y la clave publishable de tu proyecto.';
-    return;
-  }
-  const { data, error } = await window.supabaseClient
-    .from('flowers')
-    .select('id,name,category,description,price,image_path')
-    .eq('is_active', true)
-    .order('category', { ascending: true })
-    .order('created_at', { ascending: false });
-  if (error) {
-    catalogo.hidden = true; errorBox.hidden = false;
-    errorBox.textContent = 'No se pudo cargar el catálogo: ' + error.message;
-    return;
-  }
-  flores = data || [];
-  renderFilters(); renderFlowers();
-}
-  function setSocialLink(id, url) {
-  const link = document.getElementById(id);
 
-  try {
-    const parsed = new URL(url);
+    function renderFlowers() {
+      const visibles = categoriaActiva === 'Todas'
+        ? flores
+        : flores.filter(f => f.category === categoriaActiva);
 
-    if (parsed.protocol !== 'https:' ||
-        !['www.tiktok.com', 'tiktok.com',
-          'www.facebook.com', 'facebook.com',
-          'www.instagram.com', 'instagram.com'].includes(parsed.hostname)) {
-      link.hidden = true;
-      return;
+      catalogo.innerHTML = '';
+      empty.hidden = visibles.length !== 0;
+      catalogo.hidden = visibles.length === 0;
+
+      visibles.forEach(f => {
+        const card = document.createElement('article');
+        card.className = 'flower-card';
+
+        const photo = document.createElement('div');
+        photo.className = 'flower-photo';
+
+        if (f.image_path) {
+          const { data } = window.supabaseClient.storage
+            .from('flower-images')
+            .getPublicUrl(f.image_path);
+
+          const img = document.createElement('img');
+          img.src = data.publicUrl;
+          img.alt = f.name;
+          img.loading = 'lazy';
+
+          img.onerror = () => {
+            photo.innerHTML =
+              '<span class="no-photo">Imagen no disponible</span>';
+          };
+
+          photo.appendChild(img);
+        } else {
+          const span = document.createElement('span');
+          span.className = 'no-photo';
+          span.textContent = 'Sin fotografía';
+          photo.appendChild(span);
+        }
+
+        const info = document.createElement('div');
+        info.className = 'flower-info';
+
+        const category = document.createElement('div');
+        category.className = 'flower-category';
+        category.textContent = f.category;
+
+        const title = document.createElement('h2');
+        title.textContent = f.name;
+
+        const desc = document.createElement('p');
+        desc.textContent = f.description || '';
+
+        info.append(category, title, desc);
+
+        if (f.price) {
+          const price = document.createElement('span');
+          price.className = 'flower-price';
+          price.textContent = f.price;
+          info.appendChild(price);
+        }
+
+        card.append(photo, info);
+        catalogo.appendChild(card);
+      });
     }
 
-    link.href = parsed.href;
-    link.hidden = false;
-  } catch {
-    link.hidden = true;
-  }
-}
+    async function loadCatalog() {
+      if (!window.supabaseClient) {
+        catalogo.hidden = true;
+        errorBox.hidden = false;
+        errorBox.textContent =
+          'Falta configurar Supabase. Abre config.js y agrega la URL y la clave publishable de tu proyecto.';
+        return;
+      }
 
-async function loadBusinessInfo() {
-  const { data, error } = await window.supabaseClient
-    .from('shop_settings')
-    .select('*')
-    .eq('id', 1)
-    .maybeSingle();
+      const { data, error } = await window.supabaseClient
+        .from('flowers')
+        .select('id,name,category,description,price,image_path')
+        .eq('is_active', true)
+        .order('category', { ascending: true })
+        .order('created_at', { ascending: false });
 
-  if (error || !data) {
-    console.error('No se pudo cargar la información del negocio:', error);
-    return;
-  }
+      if (error) {
+        catalogo.hidden = true;
+        errorBox.hidden = false;
+        errorBox.textContent =
+          'No se pudo cargar el catálogo: ' + error.message;
+        return;
+      }
 
-  document.getElementById('naturalDepositPublic').textContent =
-    data.natural_rose_deposit + '%';
+      flores = data || [];
+      renderFilters();
+      renderFlowers();
+    }
 
-  document.getElementById('eternalDepositPublic').textContent =
-    data.eternal_rose_deposit + '%';
+    function setSocialLink(id, url, allowedHosts) {
+      const link = document.getElementById(id);
+      if (!link) return;
 
-  document.getElementById('zelleNamePublic').textContent =
-    data.zelle_name;
+      try {
+        const parsed = new URL(url);
 
-  document.getElementById('zellePhonePublic').textContent =
-    data.zelle_phone;
+        if (
+          parsed.protocol !== 'https:' ||
+          !allowedHosts.includes(parsed.hostname)
+        ) {
+          link.hidden = true;
+          link.removeAttribute('href');
+          return;
+        }
 
-  document.getElementById('addressPublic').textContent =
-    data.local_address;
+        link.href = parsed.href;
+        link.hidden = false;
 
-  document.getElementById('instructionsPublic').textContent =
-    data.order_instructions;
+      } catch {
+        link.hidden = true;
+        link.removeAttribute('href');
+      }
+    }
 
-  setSocialLink('tiktokPublic', data.tiktok_url);
-  setSocialLink('facebookPublic', data.facebook_url);
-  setSocialLink('instagramPublic', data.instagram_url);
-}
+    async function loadBusinessInfo() {
+      if (!window.supabaseClient) return;
 
-loadBusinessInfo();
-loadCatalog();
-loadCatalog();
-</script>
+      const { data, error } = await window.supabaseClient
+        .from('shop_settings')
+        .select('*')
+        .eq('id', 1)
+        .maybeSingle();
+
+      if (error || !data) {
+        console.error(
+          'No se pudo cargar la información del negocio:',
+          error
+        );
+        return;
+      }
+
+      document.getElementById('naturalDepositPublic').textContent =
+        (data.natural_rose_deposit ?? 50) + '%';
+
+      document.getElementById('eternalDepositPublic').textContent =
+        (data.eternal_rose_deposit ?? 20) + '%';
+
+      document.getElementById('zelleNamePublic').textContent =
+        data.zelle_name || '';
+
+      document.getElementById('zellePhonePublic').textContent =
+        data.zelle_phone || '';
+
+      document.getElementById('addressPublic').textContent =
+        data.local_address || '';
+
+      document.getElementById('instructionsPublic').textContent =
+        data.order_instructions || '';
+
+      setSocialLink(
+        'tiktokPublic',
+        data.tiktok_url,
+        ['www.tiktok.com', 'tiktok.com']
+      );
+
+      setSocialLink(
+        'facebookPublic',
+        data.facebook_url,
+        ['www.facebook.com', 'facebook.com']
+      );
+
+      setSocialLink(
+        'instagramPublic',
+        data.instagram_url,
+        ['www.instagram.com', 'instagram.com']
+      );
+
+      const whatsappLink =
+        document.getElementById('whatsappPublic');
+
+      const whatsappNumber =
+        String(data.whatsapp_phone || '').replace(/\D/g, '');
+
+      if (whatsappNumber.length >= 8) {
+        whatsappLink.href = 'https://wa.me/' + whatsappNumber;
+        whatsappLink.hidden = false;
+      } else {
+        whatsappLink.hidden = true;
+        whatsappLink.removeAttribute('href');
+      }
+    }
+
+    loadBusinessInfo();
+    loadCatalog();
+  </script>
 </body>
 </html>
+```
