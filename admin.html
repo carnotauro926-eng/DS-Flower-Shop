@@ -2,566 +2,657 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Administración | DS Flower Shop</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Parisienne&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración | DS Flower Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Parisienne&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-<header class="site-header">
-  <div class="brand">
-    <img src="static/logo.jpeg" alt="Logo DS Flower Shop" onerror="this.style.display='none'">
-    <div>
-      <div class="brand-name">DS Flower Shop</div>
-      <small>ADMINISTRACIÓN DEL CATÁLOGO</small>
-    </div>
-  </div>
-  <button class="button light-button" id="logout" hidden>Cerrar sesión</button>
-</header>
-
-<main class="admin-main">
-
-  <section class="panel login-panel" id="loginBox">
-    <h1>Acceso de administrador</h1>
-    <p class="muted">Inicia sesión con tu cuenta administradora de Supabase.</p>
-
-    <form id="loginForm">
-      <label for="email">Correo electrónico</label>
-      <input id="email" type="email" autocomplete="username" required>
-
-      <label for="password">Contraseña</label>
-      <input id="password" type="password" autocomplete="current-password" required>
-
-      <button class="button primary-button" type="submit">Iniciar sesión</button>
-    </form>
-
-    <p class="notice" id="loginMessage" role="status"></p>
-  </section>
-
-  <section id="adminApp" hidden>
-
-    <div class="admin-heading">
+  <header class="site-header">
+    <div class="brand">
+      <img src="static/logo.jpeg" alt="Logo DS Flower Shop" onerror="this.style.display='none'">
       <div>
-        <h1>Tu catálogo floral</h1>
-        <p class="muted">Administra tus flores y la información de contacto.</p>
+        <div class="brand-name">DS Flower Shop</div>
+        <small>ADMINISTRACIÓN DEL CATÁLOGO</small>
       </div>
-      <a class="button light-button" href="catalogoprincipal.html" target="_blank" rel="noopener">Ver catálogo público</a>
     </div>
+    <button class="button light-button" id="logout" hidden>Cerrar sesión</button>
+  </header>
 
-    <!-- CONFIGURACIÓN DE WHATSAPP -->
-    <section class="panel">
-      <h2>Información de contacto</h2>
-      <p class="muted">Agrega o modifica el número de WhatsApp de tu negocio.</p>
+  <main class="admin-main">
+    <section class="panel login-panel" id="loginBox">
+      <h1>Acceso de administrador</h1>
+      <p class="muted">
+        Inicia sesión con el usuario administrador que hayas creado en Supabase.
+        No existe registro público.
+      </p>
 
-      <form id="settingsForm">
-        <label for="whatsappPhone">Número de WhatsApp</label>
-        <input
-          id="whatsappPhone"
-          type="tel"
-          maxlength="25"
-          value="+1 507 848 5978"
-          placeholder="+1 507 848 5978"
-          required
-        >
+      <form id="loginForm">
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" autocomplete="username" required>
 
-        <small class="muted">
-          Incluye el código del país. Ejemplo: +1 o +52.
-        </small>
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" autocomplete="current-password" required>
 
-        <div class="button-row">
-          <button class="button primary-button" type="submit">
-            Guardar número de WhatsApp
-          </button>
-        </div>
+        <button class="button primary-button" type="submit">
+          Iniciar sesión
+        </button>
       </form>
 
-      <p class="notice" id="settingsMessage" role="status"></p>
+      <p class="notice" id="loginMessage" role="status"></p>
     </section>
 
-    <!-- ADMINISTRACIÓN DE FLORES -->
-    <section class="panel">
-      <h2 id="formTitle">Agregar una flor</h2>
-
-      <form id="flowerForm">
-        <div class="form-grid">
-
-          <div>
-            <label for="name">Nombre de la flor o arreglo *</label>
-            <input id="name" maxlength="100" required>
-          </div>
-
-          <div>
-            <label for="category">Categoría *</label>
-            <input id="category" list="categories" maxlength="60" required placeholder="Ej. Rosas">
-            <datalist id="categories">
-              <option>Rosas</option>
-              <option>Ramos mixtos</option>
-              <option>Girasoles</option>
-              <option>Especiales</option>
-            </datalist>
-          </div>
-
-          <div class="full-width">
-            <label for="description">Descripción</label>
-            <textarea id="description" maxlength="500" placeholder="Describe brevemente las flores..."></textarea>
-          </div>
-
-          <div>
-            <label for="price">Precio (opcional, solo informativo)</label>
-            <input id="price" maxlength="40" placeholder="Ej. Desde $350">
-          </div>
-
-          <div>
-            <label for="image">Fotografía (JPG, PNG o WEBP; máximo 8 MB)</label>
-            <input id="image" type="file" accept="image/jpeg,image/png,image/webp">
-          </div>
-
-        </div>
-
-        <div class="button-row">
-          <button class="button primary-button" id="saveButton" type="submit">Agregar al catálogo</button>
-          <button class="button light-button" id="cancelEdit" type="button" hidden>Cancelar edición</button>
-        </div>
-      </form>
-
-      <p class="notice" id="message" role="status"></p>
-    </section>
-
-    <section class="admin-list-section">
+    <section id="adminApp" hidden>
       <div class="admin-heading">
-        <h2>Flores registradas</h2>
-        <span class="muted" id="count"></span>
+        <div>
+          <h1>Tu catálogo floral</h1>
+          <p class="muted">
+            Agrega, modifica u oculta flores. Este sitio no recibe compras ni pedidos.
+          </p>
+        </div>
+        <a class="button light-button" href="catalogoprincipal.html" target="_blank" rel="noopener">
+          Ver catálogo público
+        </a>
       </div>
-      <div class="admin-grid" id="flowerList"></div>
+
+      <!-- ADMINISTRACIÓN DE FLORES -->
+      <section class="panel">
+        <h2 id="formTitle">Agregar una flor</h2>
+
+        <form id="flowerForm">
+          <div class="form-grid">
+            <div>
+              <label for="name">Nombre de la flor o arreglo *</label>
+              <input id="name" maxlength="100" required>
+            </div>
+
+            <div>
+              <label for="category">Categoría *</label>
+              <input id="category" list="categories" maxlength="60" required placeholder="Ej. Rosas">
+
+              <datalist id="categories">
+                <option>Rosas</option>
+                <option>Ramos mixtos</option>
+                <option>Girasoles</option>
+                <option>Especiales</option>
+              </datalist>
+            </div>
+
+            <div class="full-width">
+              <label for="description">Descripción</label>
+              <textarea id="description" maxlength="500" placeholder="Describe brevemente las flores..."></textarea>
+            </div>
+
+            <div>
+              <label for="price">Precio (opcional, solo informativo)</label>
+              <input id="price" maxlength="40" placeholder="Ej. Desde $350">
+            </div>
+
+            <div>
+              <label for="image">Fotografía (JPG, PNG o WEBP; máximo 8 MB)</label>
+              <input id="image" type="file" accept="image/jpeg,image/png,image/webp">
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="button primary-button" id="saveButton" type="submit">
+              Agregar al catálogo
+            </button>
+            <button class="button light-button" id="cancelEdit" type="button" hidden>
+              Cancelar edición
+            </button>
+          </div>
+        </form>
+
+        <p class="notice" id="message" role="status"></p>
+      </section>
+
+      <!-- INFORMACIÓN DEL NEGOCIO -->
+      <section class="panel settings-panel">
+        <h2>Información del negocio</h2>
+        <p class="muted">
+          Modifica los anticipos, formas de pago, dirección, indicaciones y redes sociales que aparecerán en el catálogo público.
+        </p>
+
+        <form id="settingsForm">
+          <div class="form-grid">
+            <div>
+              <label for="naturalDeposit">Anticipo para rosas naturales (%)</label>
+              <input id="naturalDeposit" type="number" min="0" max="100" required>
+            </div>
+
+            <div>
+              <label for="eternalDeposit">Anticipo para rosas eternas o diamantadas (%)</label>
+              <input id="eternalDeposit" type="number" min="0" max="100" required>
+            </div>
+
+            <div>
+              <label for="zelleName">Nombre de Zelle</label>
+              <input id="zelleName" maxlength="100" required>
+            </div>
+
+            <div>
+              <label for="zellePhone">Teléfono de Zelle</label>
+              <input id="zellePhone" maxlength="40" required>
+            </div>
+
+            <div class="full-width">
+              <label for="localAddress">Dirección del local</label>
+              <input id="localAddress" maxlength="250" required>
+            </div>
+
+            <div class="full-width">
+              <label for="orderInstructions">Indicaciones para preparar los pedidos</label>
+              <textarea id="orderInstructions" maxlength="1500" rows="6" required></textarea>
+            </div>
+
+            <div class="full-width">
+              <label for="tiktokUrl">Enlace de TikTok</label>
+              <input id="tiktokUrl" type="url" maxlength="500">
+            </div>
+
+            <div class="full-width">
+              <label for="facebookUrl">Enlace de Facebook</label>
+              <input id="facebookUrl" type="url" maxlength="500">
+            </div>
+
+            <div class="full-width">
+              <label for="instagramUrl">Enlace de Instagram</label>
+              <input id="instagramUrl" type="url" maxlength="500">
+            </div>
+
+            <div class="full-width">
+              <label for="whatsappPhone">Número de WhatsApp</label>
+              <input
+                id="whatsappPhone"
+                type="tel"
+                maxlength="25"
+                placeholder="+1 507 848 5978"
+              >
+              <small class="muted">
+                Incluye el código del país. Ejemplo: +1 o +52.
+                Número inicial: +1 507 848 5978.
+              </small>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="button primary-button" type="submit">
+              Guardar información del negocio
+            </button>
+          </div>
+
+          <p class="notice" id="settingsMessage" role="status"></p>
+        </form>
+      </section>
+
+      <!-- FLORES REGISTRADAS -->
+      <section class="admin-list-section">
+        <div class="admin-heading">
+          <h2>Flores registradas</h2>
+          <span class="muted" id="count"></span>
+        </div>
+        <div class="admin-grid" id="flowerList"></div>
+      </section>
     </section>
+  </main>
 
-  </section>
-</main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="supabase-client.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
 
-<script>
-const $ = id => document.getElementById(id);
+    let editingId = null;
+    let editingImagePath = null;
 
-let editingId = null;
-let editingImagePath = null;
-let settingsId = null;
-
-function showLogin(message = '') {
-  $('loginBox').hidden = false;
-  $('adminApp').hidden = true;
-  $('logout').hidden = true;
-  $('loginMessage').textContent = message;
-}
-
-function showAdmin() {
-  $('loginBox').hidden = true;
-  $('adminApp').hidden = false;
-  $('logout').hidden = false;
-  loadFlowers();
-  loadShopSettings();
-}
-
-async function isCatalogAdmin() {
-  const { data: { session } } =
-    await window.supabaseClient.auth.getSession();
-
-  if (!session) return false;
-
-  const { data, error } =
-    await window.supabaseClient.rpc('is_catalog_admin');
-
-  if (error) throw error;
-  return data === true;
-}
-
-async function checkSession() {
-  if (!window.supabaseClient) {
-    showLogin('Configura primero config.js con los datos de Supabase.');
-    return;
-  }
-
-  try {
-    if (await isCatalogAdmin()) {
-      showAdmin();
-    } else {
-      showLogin('Tu cuenta no tiene permisos de administrador.');
+    function showLogin(message = '') {
+      $('loginBox').hidden = false;
+      $('adminApp').hidden = true;
+      $('logout').hidden = true;
+      $('loginMessage').textContent = message;
     }
-  } catch (e) {
-    showLogin('No se pudo verificar el acceso: ' + e.message);
-  }
-}
 
-// INICIAR SESIÓN
-$('loginForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  $('loginMessage').textContent = 'Verificando acceso...';
+    function showAdmin() {
+      $('loginBox').hidden = true;
+      $('adminApp').hidden = false;
+      $('logout').hidden = false;
 
-  try {
-    const { error } = await window.supabaseClient.auth.signInWithPassword({
-      email: $('email').value.trim(),
-      password: $('password').value
+      loadFlowers();
+      loadShopSettings();
+    }
+
+    async function isCatalogAdmin() {
+      const { data: { session } } =
+        await window.supabaseClient.auth.getSession();
+
+      if (!session) return false;
+
+      const { data, error } =
+        await window.supabaseClient.rpc('is_catalog_admin');
+
+      if (error) throw error;
+
+      return data === true;
+    }
+
+    async function checkSession() {
+      if (!window.supabaseClient) {
+        showLogin('Configura primero config.js con los datos de Supabase.');
+        return;
+      }
+
+      try {
+        if (await isCatalogAdmin()) {
+          showAdmin();
+        } else {
+          showLogin('Tu cuenta no tiene permisos de administrador.');
+        }
+      } catch (e) {
+        showLogin('No se pudo verificar el acceso: ' + e.message);
+      }
+    }
+
+    // INICIAR SESIÓN
+    $('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      $('loginMessage').textContent = 'Verificando acceso...';
+
+      try {
+        const { error } =
+          await window.supabaseClient.auth.signInWithPassword({
+            email: $('email').value.trim(),
+            password: $('password').value
+          });
+
+        if (error) throw error;
+
+        if (!(await isCatalogAdmin())) {
+          await window.supabaseClient.auth.signOut();
+
+          throw new Error(
+            'La cuenta inició sesión, pero no está autorizada como administradora.'
+          );
+        }
+
+        $('loginMessage').textContent = '';
+        showAdmin();
+
+      } catch (err) {
+        $('loginMessage').textContent = err.message;
+      }
     });
 
-    if (error) throw error;
-
-    if (!(await isCatalogAdmin())) {
+    // CERRAR SESIÓN
+    $('logout').addEventListener('click', async () => {
       await window.supabaseClient.auth.signOut();
-      throw new Error('La cuenta no está autorizada como administradora.');
-    }
-
-    $('loginMessage').textContent = '';
-    showAdmin();
-
-  } catch (err) {
-    $('loginMessage').textContent = err.message;
-  }
-});
-
-// CERRAR SESIÓN
-$('logout').addEventListener('click', async () => {
-  await window.supabaseClient.auth.signOut();
-  resetForm();
-  showLogin('Sesión cerrada.');
-});
-
-// CARGAR NÚMERO DE WHATSAPP
-async function loadShopSettings() {
-  $('settingsMessage').textContent = 'Cargando información...';
-
-  try {
-    const { data, error } = await window.supabaseClient
-      .from('shop_settings')
-      .select('id, whatsapp_phone')
-      .limit(1)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    settingsId = data ? data.id : null;
-
-    $('whatsappPhone').value =
-      data?.whatsapp_phone || '+1 507 848 5978';
-
-    $('settingsMessage').textContent = '';
-
-  } catch (err) {
-    $('settingsMessage').textContent =
-      'No se pudo cargar el número: ' + err.message;
-  }
-}
-
-// GUARDAR NÚMERO DE WHATSAPP
-$('settingsForm').addEventListener('submit', async e => {
-  e.preventDefault();
-
-  const phone = $('whatsappPhone').value.trim();
-
-  if (!phone) {
-    $('settingsMessage').textContent = 'Escribe un número de WhatsApp.';
-    return;
-  }
-
-  const phoneDigits = phone.replace(/\D/g, '');
-
-  if (phoneDigits.length < 8) {
-    $('settingsMessage').textContent = 'El número parece incompleto.';
-    return;
-  }
-
-  $('settingsMessage').textContent = 'Guardando...';
-
-  try {
-    const values = {
-      whatsapp_phone: phone
-    };
-
-    let result;
-
-    if (settingsId !== null) {
-      result = await window.supabaseClient
-        .from('shop_settings')
-        .update(values)
-        .eq('id', settingsId);
-    } else {
-      result = await window.supabaseClient
-        .from('shop_settings')
-        .insert(values)
-        .select('id')
-        .single();
-    }
-
-    if (result.error) throw result.error;
-
-    if (result.data?.id) {
-      settingsId = result.data.id;
-    }
-
-    $('settingsMessage').textContent =
-      'Número de WhatsApp guardado correctamente.';
-
-  } catch (err) {
-    $('settingsMessage').textContent =
-      'No se pudo guardar el número: ' + err.message;
-  }
-});
-
-// RESTABLECER FORMULARIO DE FLORES
-function resetForm() {
-  editingId = null;
-  editingImagePath = null;
-  $('flowerForm').reset();
-  $('formTitle').textContent = 'Agregar una flor';
-  $('saveButton').textContent = 'Agregar al catálogo';
-  $('cancelEdit').hidden = true;
-}
-
-$('cancelEdit').addEventListener('click', resetForm);
-
-function safeFileName(file) {
-  const ext = file.name.split('.').pop().toLowerCase();
-  return crypto.randomUUID() + '.' + ext;
-}
-
-// SUBIR FOTOGRAFÍA
-async function uploadImage(file) {
-  if (!file) return null;
-
-  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-    throw new Error('Formato no permitido. Usa JPG, PNG o WEBP.');
-  }
-
-  if (file.size > 8 * 1024 * 1024) {
-    throw new Error('La imagen supera el límite de 8 MB.');
-  }
-
-  const path = safeFileName(file);
-
-  const { error } = await window.supabaseClient
-    .storage.from('flower-images')
-    .upload(path, file, {
-      cacheControl: '3600',
-      upsert: false
+      resetForm();
+      showLogin('Sesión cerrada.');
     });
 
-  if (error) throw error;
-  return path;
-}
+    // RESTABLECER FORMULARIO
+    function resetForm() {
+      editingId = null;
+      editingImagePath = null;
 
-// GUARDAR FLORES
-$('flowerForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  $('message').textContent = 'Guardando...';
-
-  let newlyUploadedPath = null;
-
-  try {
-    const file = $('image').files[0];
-
-    if (file) {
-      newlyUploadedPath = await uploadImage(file);
+      $('flowerForm').reset();
+      $('formTitle').textContent = 'Agregar una flor';
+      $('saveButton').textContent = 'Agregar al catálogo';
+      $('cancelEdit').hidden = true;
     }
 
-    const record = {
-      name: $('name').value.trim(),
-      category: $('category').value.trim(),
-      description: $('description').value.trim(),
-      price: $('price').value.trim()
-    };
+    $('cancelEdit').addEventListener('click', resetForm);
 
-    if (editingId) {
-      if (newlyUploadedPath) {
-        record.image_path = newlyUploadedPath;
-      }
-
-      const { error } = await window.supabaseClient
-        .from('flowers')
-        .update(record)
-        .eq('id', editingId);
-
-      if (error) throw error;
-
-      if (newlyUploadedPath && editingImagePath) {
-        await window.supabaseClient.storage
-          .from('flower-images')
-          .remove([editingImagePath]);
-      }
-
-    } else {
-      record.image_path = newlyUploadedPath;
-
-      const { error } = await window.supabaseClient
-        .from('flowers')
-        .insert(record);
-
-      if (error) throw error;
+    function safeFileName(file) {
+      const ext = file.name.split('.').pop().toLowerCase();
+      return crypto.randomUUID() + '.' + ext;
     }
 
-    $('message').textContent = 'Cambios guardados correctamente.';
-    resetForm();
-    await loadFlowers();
+    // SUBIR FOTOGRAFÍA
+    async function uploadImage(file) {
+      if (!file) return null;
 
-  } catch (err) {
-    if (newlyUploadedPath) {
-      await window.supabaseClient.storage
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        throw new Error('Formato no permitido. Usa JPG, PNG o WEBP.');
+      }
+
+      if (file.size > 8 * 1024 * 1024) {
+        throw new Error('La imagen supera el límite de 8 MB.');
+      }
+
+      const path = safeFileName(file);
+
+      const { error } = await window.supabaseClient.storage
         .from('flower-images')
-        .remove([newlyUploadedPath]);
+        .upload(path, file, {
+          cacheControl: '3600',
+          upsert: false
+        });
+
+      if (error) throw error;
+
+      return path;
     }
 
-    $('message').textContent = err.message;
-  }
-});
+    // GUARDAR FLORES
+    $('flowerForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      $('message').textContent = 'Guardando...';
 
-// EDITAR FLOR
-function editFlower(f) {
-  editingId = f.id;
-  editingImagePath = f.image_path;
+      let newlyUploadedPath = null;
 
-  $('name').value = f.name;
-  $('category').value = f.category;
-  $('description').value = f.description || '';
-  $('price').value = f.price || '';
-  $('image').value = '';
+      try {
+        const file = $('image').files[0];
 
-  $('formTitle').textContent = 'Editar flor';
-  $('saveButton').textContent = 'Guardar cambios';
-  $('cancelEdit').hidden = false;
+        if (file) {
+          newlyUploadedPath = await uploadImage(file);
+        }
 
-  $('message').textContent =
-    'Si no seleccionas otra fotografía, se conservará la actual.';
+        const record = {
+          name: $('name').value.trim(),
+          category: $('category').value.trim(),
+          description: $('description').value.trim(),
+          price: $('price').value.trim()
+        };
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+        if (editingId) {
+          if (newlyUploadedPath) {
+            record.image_path = newlyUploadedPath;
+          }
 
-// OCULTAR O MOSTRAR FLOR
-async function toggleFlower(f) {
-  const { error } = await window.supabaseClient
-    .from('flowers')
-    .update({ is_active: !f.is_active })
-    .eq('id', f.id);
+          const { error } = await window.supabaseClient
+            .from('flowers')
+            .update(record)
+            .eq('id', editingId);
 
-  if (error) {
-    $('message').textContent = error.message;
-  } else {
-    loadFlowers();
-  }
-}
+          if (error) throw error;
 
-// ELIMINAR FLOR
-async function deleteFlower(f) {
-  if (!confirm('¿Eliminar "' + f.name + '" del catálogo?')) return;
+          if (newlyUploadedPath && editingImagePath) {
+            await window.supabaseClient.storage
+              .from('flower-images')
+              .remove([editingImagePath]);
+          }
 
-  const { error } = await window.supabaseClient
-    .from('flowers')
-    .delete()
-    .eq('id', f.id);
+        } else {
+          record.image_path = newlyUploadedPath;
 
-  if (error) {
-    $('message').textContent = error.message;
-    return;
-  }
+          const { error } = await window.supabaseClient
+            .from('flowers')
+            .insert(record);
 
-  if (f.image_path) {
-    const result = await window.supabaseClient.storage
-      .from('flower-images')
-      .remove([f.image_path]);
+          if (error) throw error;
+        }
 
-    if (result.error) {
+        $('message').textContent = 'Cambios guardados correctamente.';
+
+        resetForm();
+        await loadFlowers();
+
+      } catch (err) {
+        if (newlyUploadedPath) {
+          await window.supabaseClient.storage
+            .from('flower-images')
+            .remove([newlyUploadedPath]);
+        }
+
+        $('message').textContent = err.message;
+      }
+    });
+
+    // EDITAR FLOR
+    function editFlower(f) {
+      editingId = f.id;
+      editingImagePath = f.image_path;
+
+      $('name').value = f.name;
+      $('category').value = f.category;
+      $('description').value = f.description || '';
+      $('price').value = f.price || '';
+      $('image').value = '';
+
+      $('formTitle').textContent = 'Editar flor';
+      $('saveButton').textContent = 'Guardar cambios';
+      $('cancelEdit').hidden = false;
+
       $('message').textContent =
-        'Flor eliminada; no se pudo borrar su fotografía: ' +
-        result.error.message;
-    }
-  }
+        'Si no seleccionas otra fotografía, se conservará la actual.';
 
-  loadFlowers();
-}
-
-// CARGAR FLORES
-async function loadFlowers() {
-  const { data, error } = await window.supabaseClient
-    .from('flowers')
-    .select('id,name,category,description,price,image_path,is_active,created_at')
-    .order('created_at', { ascending: false });
-
-  if (error) {
-    $('message').textContent = error.message;
-    return;
-  }
-
-  $('count').textContent = (data || []).length + ' registro(s)';
-  $('flowerList').innerHTML = '';
-
-  if (!data || !data.length) {
-    $('flowerList').innerHTML =
-      '<p class="muted">Todavía no has agregado flores al catálogo.</p>';
-    return;
-  }
-
-  data.forEach(f => {
-    const card = document.createElement('article');
-    card.className = 'admin-card';
-
-    if (f.image_path) {
-      const { data: urlData } = window.supabaseClient.storage
-        .from('flower-images')
-        .getPublicUrl(f.image_path);
-
-      const img = document.createElement('img');
-      img.src = urlData.publicUrl;
-      img.alt = f.name;
-      card.appendChild(img);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    const body = document.createElement('div');
-    body.className = 'admin-card-body';
+    // OCULTAR O MOSTRAR FLOR
+    async function toggleFlower(f) {
+      const { error } = await window.supabaseClient
+        .from('flowers')
+        .update({ is_active: !f.is_active })
+        .eq('id', f.id);
 
-    const h = document.createElement('h3');
-    h.textContent = f.name;
+      if (error) {
+        $('message').textContent = error.message;
+      } else {
+        loadFlowers();
+      }
+    }
 
-    const p = document.createElement('p');
-    p.textContent = f.category + (f.price ? ' · ' + f.price : '');
+    // ELIMINAR FLOR
+    async function deleteFlower(f) {
+      if (!confirm('¿Eliminar "' + f.name + '" del catálogo?')) return;
 
-    const d = document.createElement('p');
-    d.textContent = f.description || 'Sin descripción';
+      const { error } = await window.supabaseClient
+        .from('flowers')
+        .delete()
+        .eq('id', f.id);
 
-    const status = document.createElement('span');
-    status.className = 'status ' + (f.is_active ? '' : 'inactive');
-    status.textContent = f.is_active
-      ? 'VISIBLE EN CATÁLOGO'
-      : 'OCULTA DEL CATÁLOGO';
+      if (error) {
+        $('message').textContent = error.message;
+        return;
+      }
 
-    const actions = document.createElement('div');
-    actions.className = 'button-row';
+      if (f.image_path) {
+        const result = await window.supabaseClient.storage
+          .from('flower-images')
+          .remove([f.image_path]);
 
-    const edit = document.createElement('button');
-    edit.className = 'button light-button';
-    edit.textContent = 'Editar';
-    edit.onclick = () => editFlower(f);
+        if (result.error) {
+          $('message').textContent =
+            'Flor eliminada; no se pudo borrar su fotografía: ' +
+            result.error.message;
+        }
+      }
 
-    const toggle = document.createElement('button');
-    toggle.className = 'button light-button';
-    toggle.textContent = f.is_active ? 'Ocultar' : 'Mostrar';
-    toggle.onclick = () => toggleFlower(f);
+      loadFlowers();
+    }
 
-    const del = document.createElement('button');
-    del.className = 'button danger-button';
-    del.textContent = 'Eliminar';
-    del.onclick = () => deleteFlower(f);
+    // CARGAR FLORES
+    async function loadFlowers() {
+      const { data, error } = await window.supabaseClient
+        .from('flowers')
+        .select('id,name,category,description,price,image_path,is_active,created_at')
+        .order('created_at', { ascending: false });
 
-    actions.append(edit, toggle, del);
-    body.append(h, p, d, status, actions);
-    card.appendChild(body);
-    $('flowerList').appendChild(card);
-  });
-}
+      if (error) {
+        $('message').textContent = error.message;
+        return;
+      }
 
-checkSession();
-</script>
+      $('count').textContent = (data || []).length + ' registro(s)';
+      $('flowerList').innerHTML = '';
 
+      if (!data || !data.length) {
+        $('flowerList').innerHTML =
+          '<p class="muted">Todavía no has agregado flores al catálogo.</p>';
+        return;
+      }
+
+      data.forEach(f => {
+        const card = document.createElement('article');
+        card.className = 'admin-card';
+
+        if (f.image_path) {
+          const { data: urlData } = window.supabaseClient.storage
+            .from('flower-images')
+            .getPublicUrl(f.image_path);
+
+          const img = document.createElement('img');
+          img.src = urlData.publicUrl;
+          img.alt = f.name;
+
+          card.appendChild(img);
+        }
+
+        const body = document.createElement('div');
+        body.className = 'admin-card-body';
+
+        const h = document.createElement('h3');
+        h.textContent = f.name;
+
+        const p = document.createElement('p');
+        p.textContent = f.category + (f.price ? ' · ' + f.price : '');
+
+        const d = document.createElement('p');
+        d.textContent = f.description || 'Sin descripción';
+
+        const status = document.createElement('span');
+        status.className = 'status ' + (f.is_active ? '' : 'inactive');
+        status.textContent = f.is_active
+          ? 'VISIBLE EN CATÁLOGO'
+          : 'OCULTA DEL CATÁLOGO';
+
+        const actions = document.createElement('div');
+        actions.className = 'button-row';
+
+        const edit = document.createElement('button');
+        edit.className = 'button light-button';
+        edit.textContent = 'Editar';
+        edit.onclick = () => editFlower(f);
+
+        const toggle = document.createElement('button');
+        toggle.className = 'button light-button';
+        toggle.textContent = f.is_active ? 'Ocultar' : 'Mostrar';
+        toggle.onclick = () => toggleFlower(f);
+
+        const del = document.createElement('button');
+        del.className = 'button danger-button';
+        del.textContent = 'Eliminar';
+        del.onclick = () => deleteFlower(f);
+
+        actions.append(edit, toggle, del);
+        body.append(h, p, d, status, actions);
+        card.appendChild(body);
+
+        $('flowerList').appendChild(card);
+      });
+    }
+
+    // CARGAR INFORMACIÓN DEL NEGOCIO
+    async function loadShopSettings() {
+      const message = $('settingsMessage');
+      message.textContent = 'Cargando información...';
+
+      const { data, error } = await window.supabaseClient
+        .from('shop_settings')
+        .select('*')
+        .eq('id', 1)
+        .maybeSingle();
+
+      if (error) {
+        message.textContent = 'Error al cargar: ' + error.message;
+        return;
+      }
+
+      if (!data) {
+        message.textContent =
+          'No se encontró la configuración del negocio.';
+        return;
+      }
+
+      $('naturalDeposit').value =
+        data.natural_rose_deposit ?? 50;
+
+      $('eternalDeposit').value =
+        data.eternal_rose_deposit ?? 20;
+
+      $('zelleName').value = data.zelle_name || '';
+      $('zellePhone').value = data.zelle_phone || '';
+      $('localAddress').value = data.local_address || '';
+      $('orderInstructions').value = data.order_instructions || '';
+      $('tiktokUrl').value = data.tiktok_url || '';
+      $('facebookUrl').value = data.facebook_url || '';
+      $('instagramUrl').value = data.instagram_url || '';
+
+      $('whatsappPhone').value =
+        data.whatsapp_phone || '+1 507 848 5978';
+
+      message.textContent = 'Información cargada correctamente.';
+    }
+
+    // GUARDAR INFORMACIÓN DEL NEGOCIO
+    $('settingsForm').addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const message = $('settingsMessage');
+      message.textContent = 'Guardando cambios...';
+
+      const natural = Number($('naturalDeposit').value);
+      const eternal = Number($('eternalDeposit').value);
+
+      if (
+        !Number.isInteger(natural) ||
+        natural < 0 ||
+        natural > 100 ||
+        !Number.isInteger(eternal) ||
+        eternal < 0 ||
+        eternal > 100
+      ) {
+        message.textContent =
+          'Los anticipos deben ser números enteros entre 0 y 100.';
+        return;
+      }
+
+      const whatsappPhone = $('whatsappPhone').value.trim();
+
+      if (
+        whatsappPhone &&
+        whatsappPhone.replace(/\D/g, '').length < 8
+      ) {
+        message.textContent =
+          'El número de WhatsApp parece incompleto.';
+        return;
+      }
+
+      const settings = {
+        id: 1,
+        natural_rose_deposit: natural,
+        eternal_rose_deposit: eternal,
+        zelle_name: $('zelleName').value.trim(),
+        zelle_phone: $('zellePhone').value.trim(),
+        local_address: $('localAddress').value.trim(),
+        order_instructions: $('orderInstructions').value.trim(),
+        tiktok_url: $('tiktokUrl').value.trim(),
+        facebook_url: $('facebookUrl').value.trim(),
+        instagram_url: $('instagramUrl').value.trim(),
+        whatsapp_phone: whatsappPhone,
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await window.supabaseClient
+        .from('shop_settings')
+        .upsert(settings, { onConflict: 'id' });
+
+      if (error) {
+        message.textContent =
+          'No se pudieron guardar los cambios: ' + error.message;
+        return;
+      }
+
+      message.textContent =
+        '¡Información del negocio actualizada correctamente!';
+    });
+
+    checkSession();
+  </script>
 </body>
 </html>
 ```
