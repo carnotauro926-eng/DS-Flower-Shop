@@ -304,15 +304,12 @@
         document.getElementById('whatsappPublic');
 
       const whatsappNumber =
-        String(data.whatsapp_phone || '').replace(/\D/g, '');
+    String(data.whatsapp_phone || '15078485978').replace(/\D/g, '');
 
-      if (whatsappNumber.length >= 8) {
-        whatsappLink.href = 'https://wa.me/' + whatsappNumber;
-        whatsappLink.hidden = false;
-      } else {
-        whatsappLink.hidden = true;
-        whatsappLink.removeAttribute('href');
-      }
+whatsappLink.href = 'https://wa.me/' + whatsappNumber;
+whatsappLink.target = '_blank';
+whatsappLink.rel = 'noopener noreferrer';
+whatsappLink.hidden = false;
     }
 
     loadBusinessInfo();
