@@ -694,4 +694,42 @@ input[type="file"] {
         margin: 35px auto;
     }
 }
+```css
+/* COLORES OFICIALES DE REDES SOCIALES */
+
+/* Facebook - Azul */
+#facebookPublic {
+    background: #1877F2 !important;
+    color: #fff !important;
+}
+#facebookPublic:hover {
+    background: #0d5dc7 !important;
+}
+
+/* TikTok - Rojo */
+#tiktokPublic {
+    background: #FE2C55 !important;
+    color: #fff !important;
+}
+#tiktokPublic:hover {
+    background: #d91e43 !important;
+}
+
+/* Instagram - Amarillo */
+#instagramPublic {
+    background: #F5B700 !important;
+    color: #fff !important;
+}
+#instagramPublic:hover {
+    background: #d69f00 !important;
+}
+
+/* WhatsApp - Verde */
+#whatsappPublic {
+    background: #25D366 !important;
+    color: #fff !important;
+}
+#whatsappPublic:hover {
+    background: #128C4E !important;
+}
 ```
