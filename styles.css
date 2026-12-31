@@ -732,4 +732,21 @@ input[type="file"] {
 #whatsappPublic:hover {
     background: #128C4E !important;
 }
-```
+#whatsappPublic {
+    display: inline-flex;
+    background: #25D366 !important;
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+#whatsappPublic:hover {
+    background: #128C4E !important;
+}
+
+/* Respetar los elementos ocultos */
+[hidden] {
+    display: none !important;
+}
